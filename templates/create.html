@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}New capsule · Time Capsule{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Write a message for the future</h2>
+  <form method="post" class="stack" id="capsule-form" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="unlock_utc" id="unlock_utc">
+    <label>Title <input name="title" value="{{ title or '' }}" maxlength="100" required></label>
+    <label>Message
+      <textarea name="message" rows="9" maxlength="5000" required>{{ message or '' }}</textarea>
+      <small><span id="count">0</span> / 5000</small>
+    </label>
+    <label>Unlock on <input type="datetime-local" id="unlock_local" required></label>
+    <p class="note">Once sealed, you can't open or edit it before this date. You can still delete it.</p>
+    <p class="flash error hidden" id="form-error"></p>
+    <button class="btn" type="submit">Seal capsule</button>
+  </form>
+</section>
+{% endblock %}

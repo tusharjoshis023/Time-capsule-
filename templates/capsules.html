@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Time Capsules{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>My Time Capsules</h2>
+  <a class="btn small" href="{{ url_for('create') }}">New capsule</a>
+</div>
+{% if capsules %}
+<ul class="list">
+  {% for c in capsules %}
+  <li class="item {{ 'open' if c.unlocked else 'locked' }}">
+    <div class="meta">
+      <a class="title" href="{{ url_for('view_capsule', capsule_id=c.id) }}">{{ c.title }}</a>
+      <span class="when">Unlocks <time class="local-date" datetime="{{ c.unlock_at }}">{{ c.unlock_at }}</time></span>
+    </div>
+    <div class="state">
+      {% if c.unlocked %}
+        <span class="badge ok">Ready to read</span>
+      {% else %}
+        <span class="badge">Locked · <span class="countdown short" data-unlock="{{ c.unlock_at }}"></span></span>
+      {% endif %}
+    </div>
+    <form method="post" action="{{ url_for('delete_capsule', capsule_id=c.id) }}" class="inline" data-confirm="Delete this capsule? This can't be undone.">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <button class="link danger" type="submit">Delete</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<section class="empty">
+  <p>No capsules yet. Write your first message and seal it for a date you'll look forward to.</p>
+  <a class="btn" href="{{ url_for('create') }}">Write a capsule</a>
+</section>
+{% endif %}
+{% endblock %}

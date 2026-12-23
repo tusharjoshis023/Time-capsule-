@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Write to the person you'll be later.</h1>
+  <p>Seal a message, pick a date, and it stays locked until then. No peeking, not even for you.</p>
+  <div class="row">
+    <a class="btn" href="{{ url_for('register') }}">Create your account</a>
+    <a class="btn ghost" href="{{ url_for('login') }}">Log in</a>
+  </div>
+</section>
+{% endblock %}

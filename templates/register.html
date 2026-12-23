@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign up · Time Capsule{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h2>Create your account</h2>
+  <form method="post" class="stack" data-validate>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <label>Name <input name="name" value="{{ name or '' }}" maxlength="60" required autocomplete="name"></label>
+    <label>Email <input type="email" name="email" value="{{ email or '' }}" maxlength="120" required autocomplete="email"></label>
+    <label>Password <input type="password" name="password" minlength="6" required autocomplete="new-password"><small>At least 6 characters.</small></label>
+    <button class="btn" type="submit">Create account</button>
+  </form>
+  <p class="alt">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

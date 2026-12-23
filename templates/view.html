@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ capsule.title }} · Time Capsule{% endblock %}
+{% block content %}
+<section class="panel">
+  <p class="back"><a href="{{ url_for('capsules') }}">&larr; My Time Capsules</a></p>
+  <h2>{{ capsule.title }}</h2>
+  {% if unlocked %}
+    <p class="when">Unlocked <time class="local-date" datetime="{{ capsule.unlock_at }}">{{ capsule.unlock_at }}</time></p>
+    <article class="letter">{{ message }}</article>
+  {% else %}
+    <div class="locked-box">
+      <div class="lock" aria-hidden="true"></div>
+      <p>This capsule opens in</p>
+      <div class="countdown big" data-unlock="{{ capsule.unlock_at }}" data-reload="1" aria-live="off"></div>
+      <p class="when">on <time class="local-date" datetime="{{ capsule.unlock_at }}">{{ capsule.unlock_at }}</time></p>
+    </div>
+  {% endif %}
+  <form method="post" action="{{ url_for('delete_capsule', capsule_id=capsule.id) }}" data-confirm="Delete this capsule? This can't be undone.">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <button class="link danger" type="submit">Delete capsule</button>
+  </form>
+</section>
+{% endblock %}
